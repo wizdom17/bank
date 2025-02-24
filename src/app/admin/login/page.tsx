@@ -1,8 +1,11 @@
+import { AdminLoginPage } from '@/components/admin/Login'
 import React from 'react'
 
 const Page = () => {
   return (
-    <div>Page</div>
+    <div>
+      <AdminLoginPage/>
+    </div>
   )
 }
 

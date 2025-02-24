@@ -20,6 +20,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { LoaderCircle } from "lucide-react";
+import { User } from "@/actions/user";
+import toast from "react-hot-toast";
 
 // Form validation schema
 const formSchema = z.object({
@@ -29,12 +34,12 @@ const formSchema = z.object({
     .string()
     .min(10, "Account number must be at least 10 digits"),
   amount: z.string().min(1, "Amount is required"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().min(4, "Password must be at least 6 characters"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function LocalTransfer() {
+export default function LocalTransfer({ user }: { user: User | undefined }) {
   // Initialize form with react-hook-form and zod validation
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -47,9 +52,18 @@ export default function LocalTransfer() {
     },
   });
 
-  function onSubmit(values: FormValues) {
-    // Handle form submission
-    console.log(values);
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(values: FormValues) {
+    if (values.password !== user?.transactionPin) {
+      toast.error("Invalid transaction pin");
+      return;
+    }
+    setLoading(true);
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    router.push("/account/local-transfer/verify-imf");
+    setLoading(false);
   }
 
   return (
@@ -111,7 +125,9 @@ export default function LocalTransfer() {
             name="accountNumber"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-gray-500 text-sm">Account Number</FormLabel>
+                <FormLabel className="text-gray-500 text-sm">
+                  Account Number
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder="Enter Account Number"
@@ -161,12 +177,18 @@ export default function LocalTransfer() {
             )}
           />
 
-          <Button
-            type="submit"
-            className="w-32 bg-[#00A3E0] hover:bg-[#0093CC]"
-          >
-            TRANSFER
-          </Button>
+          {loading ? (
+            <Button disabled className="w-32 bg-[#00A3E0] hover:bg-[#0093CC]">
+              <LoaderCircle className="animate-spin" />
+            </Button>
+          ) : (
+            <Button
+              type="submit"
+              className="w-32 bg-[#00A3E0] hover:bg-[#0093CC]"
+            >
+              TRANSFER
+            </Button>
+          )}
         </form>
       </Form>
     </div>

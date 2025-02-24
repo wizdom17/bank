@@ -21,6 +21,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { User } from "@/actions/user";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { LoaderCircle } from "lucide-react";
 
 // Form validation schema
 const formSchema = z.object({
@@ -40,7 +45,11 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function InternationalTransfer() {
+export default function InternationalTransfer({
+  user,
+}: {
+  user: User | undefined;
+}) {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -57,8 +66,18 @@ export default function InternationalTransfer() {
     },
   });
 
-  function onSubmit(values: FormValues) {
-    console.log(values);
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(values: FormValues) {
+    if (values.password !== user?.transactionPin) {
+      toast.error("Invalid transaction pin");
+      return;
+    }
+    setLoading(true);
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    router.push("/account/local-transfer/verify-imf");
+    setLoading(false);
   }
 
   return (
@@ -284,12 +303,18 @@ export default function InternationalTransfer() {
             )}
           />
 
-          <Button
-            type="submit"
-            className="w-32 bg-[#00A3E0] hover:bg-[#0093CC]"
-          >
-            TRANSFER
-          </Button>
+          {loading ? (
+            <Button disabled className="w-32 bg-[#00A3E0] hover:bg-[#0093CC]">
+              <LoaderCircle className="animate-spin" />
+            </Button>
+          ) : (
+            <Button
+              type="submit"
+              className="w-32 bg-[#00A3E0] hover:bg-[#0093CC]"
+            >
+              TRANSFER
+            </Button>
+          )}
         </form>
       </Form>
     </div>

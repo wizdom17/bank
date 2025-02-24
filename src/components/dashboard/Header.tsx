@@ -61,11 +61,11 @@ const Header = ({ user }: { user: User | undefined }) => {
             </div>
             <div className="p-1 border-[2px] rounded-full border-[#07a7e3]">
               <Image
-                src={"/user.png"}
+                src={user?.passportUrl || "/user.png"}
                 alt="user"
                 width={35}
                 height={35}
-                className="object-contain"
+                className="object-contain rounded-full"
               />
             </div>
           </div>

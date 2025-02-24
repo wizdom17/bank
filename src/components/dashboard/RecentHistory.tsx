@@ -7,14 +7,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Trx, User } from "@/actions/user";
+import moment from "moment"
 
-const invoices = [
-  {
-    
-  }
-];
-
-const RecentHistory = () => {
+const RecentHistory = ({
+  transactions,
+  user
+}: {
+  transactions: Trx[] | undefined;
+  user:User| undefined
+}) => {
   return (
     <div className="p-5 xl:mt-10 mt-20 bg-white shadow-lg shadow-black/10">
       <h1 className="text-lg mb-5 text-[#07a7e3] uppercase font-sans">
@@ -25,30 +27,33 @@ const RecentHistory = () => {
           <TableRow>
             <TableHead className="w-[100px]">Date / Time</TableHead>
             <TableHead>Credit / Debit</TableHead>
-            <TableHead>Description</TableHead>
-            <TableHead className="text-right">Amount</TableHead>
+            <TableHead>Beneficiary</TableHead>
+            <TableHead>Amount</TableHead>
             <TableHead className="text-right">Amount Balnance</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {invoices.length < 1 ? (
+          {transactions && transactions.length >= 1 ? (
             <>
-              {/* {invoices.map((invoice) => (
-                <TableRow key={invoice.invoice}>
+              {transactions.map((trx) => (
+                <TableRow key={trx.id}>
                   <TableCell className="font-medium">
-                    {invoice.invoice}
+                  {moment(trx.createdAt).format('MM/DD/YYYY')}
                   </TableCell>
-                  <TableCell>{invoice.paymentStatus}</TableCell>
-                  <TableCell>{invoice.paymentMethod}</TableCell>
+                  <TableCell>{trx.status}</TableCell>
+                  <TableCell>{trx.beneficiary}</TableCell>
+                  <TableCell>${trx.amount}</TableCell>
                   <TableCell className="text-right">
-                    {invoice.totalAmount}
+                    ${user?.balance}
                   </TableCell>
                 </TableRow>
-              ))} */}
+              ))}
             </>
           ) : (
             <TableRow>
-              <TableCell className="min-w-[200px] text-slate-600">NO TRANSACTIONS YET</TableCell>
+              <TableCell className="min-w-[200px] text-slate-600">
+                NO TRANSACTIONS YET
+              </TableCell>
             </TableRow>
           )}
         </TableBody>

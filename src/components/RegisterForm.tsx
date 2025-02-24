@@ -94,13 +94,17 @@ export default function SignupForm() {
     setLoading(true);
     try {
       const res = await axios.post("/api/auth/register", { user: values });
-      if ((res.status === 200)) {
+      if (res.status === 200) {
         window.location.href = "/account/dashboard";
         setLoading(false);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
-      toast.error("error creating user!")
+      if (error.response.data.errorCode === "auth/email-already-in-use") {
+        toast.error("user already exists");
+      }else{
+        toast.error(error.response.data.errorMessage);
+      }
       setLoading(false);
     }
   }

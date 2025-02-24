@@ -73,14 +73,13 @@ export type Trx = {
   id: string;
   amount: number;
   status: "pending" | "processing" | "success" | "declined";
-  type: "withdrawal" | "deposit" | "transfer";
-  paymentMethod: string;
+  type: string;
   userId: string;
+  userEmail: string;
   createdAt: number;
   updatedAt: number;
   sender?: string;
-  receiver?: string;
-  relatedTransactionId?: string;
+  beneficiary?: string;
 };
 
 export type User = {

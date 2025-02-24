@@ -1,10 +1,12 @@
+import { fetchUser } from "@/actions/user";
 import LocalTransfer from "@/components/dashboard/local-transfer-form";
 import React from "react";
 
-const Page = () => {
+const Page = async () => {
+  const { user } = await fetchUser();
   return (
     <div>
-      <LocalTransfer />
+      <LocalTransfer user={user} />
     </div>
   );
 };

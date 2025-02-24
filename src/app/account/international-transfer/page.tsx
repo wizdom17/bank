@@ -1,10 +1,12 @@
+import { fetchUser } from "@/actions/user";
 import InternationalTransfer from "@/components/dashboard/international-transfer-form";
 import React from "react";
 
-const Page = () => {
+const Page = async () => {
+    const { user } = await fetchUser();
   return (
     <div>
-      <InternationalTransfer />
+      <InternationalTransfer user={user} />
     </div>
   );
 };

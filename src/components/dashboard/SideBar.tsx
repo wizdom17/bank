@@ -13,13 +13,12 @@ import { AiFillIdcard } from "react-icons/ai";
 import { MdContactPhone, MdOutlineManageAccounts } from "react-icons/md";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { IoIosClose } from "react-icons/io";
+import { IoIosClose, IoIosSend } from "react-icons/io";
 
 type SidebarItem = {
   title: string;
   href: string;
   icon: React.ReactNode;
-  submenu?: { title: string; href: string }[];
 };
 
 const sidebarItems: SidebarItem[] = [
@@ -27,6 +26,11 @@ const sidebarItems: SidebarItem[] = [
     title: "Dashboard",
     href: "/account/dashboard",
     icon: <LayoutDashboard size={20} />,
+  },
+  {
+    title: "Domestic Transfer",
+    href: "/account/domestic-transfer",
+    icon: <IoIosSend size={28} />,
   },
   {
     title: "Local Transfer",

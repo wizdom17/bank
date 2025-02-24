@@ -1,10 +1,10 @@
-import { fetchUser } from "@/actions/user";
+import { fetchTransactions, fetchUser } from "@/actions/user";
 import RecentHistory from "@/components/dashboard/RecentHistory";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { BsPerson } from "react-icons/bs";
-import { IoIosCheckboxOutline } from "react-icons/io";
+import { LiaFileInvoiceSolid } from "react-icons/lia";
 import { IoNotifications } from "react-icons/io5";
 import {
   MdOutlineAccountBalanceWallet,
@@ -13,6 +13,7 @@ import {
 
 const page = async () => {
   const { user } = await fetchUser();
+  const { transactions } = await fetchTransactions();
   return (
     <div>
       <div className="grid gap-8 xl:grid-cols-4 md:grid-cols-2 grid-cols-1">
@@ -20,21 +21,27 @@ const page = async () => {
           <BsPerson size={60} />
           <div className="flex flex-col gap-y-2 items-end">
             <p className="text-sm">Account Number</p>
-            <p className="text-2xl font-medium font-sans">{user?.accountNumber}</p>
+            <p className="text-2xl font-medium font-sans">
+              {user?.accountNumber}
+            </p>
           </div>
         </div>
         <div className="h-24 p-3 grey-gradient rounded-lg shadow-lg shadow-black/10 flex items-center justify-between">
-          <IoIosCheckboxOutline size={60} />
+          <LiaFileInvoiceSolid size={60} />
           <div className="flex flex-col gap-y-2 items-end">
             <p className="text-sm">Account Type</p>
-            <p className="text-2xl font-medium font-sans">{user?.accountType}</p>
+            <p className="text-2xl font-medium font-sans">
+              {user?.accountType}
+            </p>
           </div>
         </div>
         <div className="h-24 p-3 green-gradient rounded-lg shadow-lg shadow-black/10 flex items-center justify-between">
           <MdOutlineAccountBalanceWallet size={60} />
           <div className="flex flex-col gap-y-2 items-end">
             <p className="text-sm">Account Balance</p>
-            <p className="text-2xl font-medium font-sans">$ {user?.balance.toFixed(2)}</p>
+            <p className="text-2xl font-medium font-sans">
+              $ {user?.balance.toFixed(2)}
+            </p>
           </div>
         </div>
         <div className="h-24 p-3 grey-gradient rounded-lg shadow-lg shadow-black/10 flex items-center justify-between">
@@ -57,7 +64,9 @@ const page = async () => {
             />
           </div>
           <p className="text-sm">Welcome!</p>
-          <p className="font-sans uppercase text-center">{user?.firstName}{" "}{user?.lastName}</p>
+          <p className="font-sans uppercase text-center">
+            {user?.firstName} {user?.lastName}
+          </p>
           <Link
             href={"/account/profile"}
             className="uppercase p-4 py-2 text-sm bg-[#424346] rounded-lg"
@@ -79,7 +88,7 @@ const page = async () => {
           />
         </div>
       </div>
-      <RecentHistory />
+      <RecentHistory user={user} transactions={transactions} />
     </div>
   );
 };

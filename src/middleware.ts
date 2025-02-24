@@ -33,7 +33,7 @@ export async function middleware(req: NextRequest) {
 
     try {
       const { valid, decoded } = await decrypt(token);
-      if (!valid || !decoded?.isAdmin) {
+      if (!valid || decoded?.role !== "admin") {
         return NextResponse.redirect(new URL("/admin/login", req.url));
       }
     } catch {
@@ -45,9 +45,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/account/:path*",
-    "/auth/:path*",
-    "/admin/dashboard/:path*",
-  ],
+  matcher: ["/account/:path*", "/auth/:path*", "/admin/dashboard/:path*"],
 };

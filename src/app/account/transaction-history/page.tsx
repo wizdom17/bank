@@ -1,10 +1,13 @@
+import { fetchTransactions, fetchUser } from "@/actions/user";
 import TransactionHistory from "@/components/dashboard/Transcations";
 import React from "react";
 
-const Page = () => {
+const Page = async () => {
+  const { transactions } = await fetchTransactions();
+  const { user } = await fetchUser();
   return (
     <div>
-      <TransactionHistory />
+      <TransactionHistory user={user} transactions={transactions} />
     </div>
   );
 };
