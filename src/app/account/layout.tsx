@@ -14,7 +14,7 @@ export default async function DashboardLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-    const { user } = await fetchUser();
+  const { user } = await fetchUser();
   return (
     <main className="flex h-screen overflow-y-hidden">
       <Sidebar />
@@ -28,10 +28,28 @@ export default async function DashboardLayout({
           />
         </div>
         <Header user={user} />
-        <div className="p-10 px-5 sm:px-10">
-          {children}
-        </div>
-        
+        {user?.status === "banned" && (
+          <div className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded flex items-center space-x-2">
+            <svg
+              className="w-5 h-5 text-red-700"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.054 0 1.635-1.14 1.054-2.054l-6.928-12c-.526-.91-1.582-.91-2.108 0l-6.928 12c-.58.914 0 2.054 1.054 2.054z"
+              />
+            </svg>
+            <p className="text-sm font-medium">
+              Your account has been suspended.
+            </p>
+          </div>
+        )}
+
+        <div className="p-10 px-5 sm:px-10">{children}</div>
       </div>
     </main>
   );

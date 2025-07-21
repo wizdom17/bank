@@ -71,7 +71,7 @@ export default function ContactForm({ user }: { user: User | undefined }) {
           href="mailto:Support@surestfinanceplcs.com"
           className="text-gray-600"
         >
-          Support@surestfinanceplcs.com
+          Support@bancocredi.com
         </a>
       </div>
 

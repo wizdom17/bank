@@ -69,6 +69,19 @@ export const fetchTransactions = async () => {
   }
 };
 
+export const fetchTransactionById = async (id: string) => {
+  try {
+    const transactionDoc = await getDoc(doc(db, "transactions", id));
+    if (transactionDoc.exists()) {
+      return { transaction: transactionDoc.data() as Trx };
+    } else {
+      return { error: "Transaction not found" };
+    }
+  } catch (error: any) {
+    return { error: error?.message || "An error occurred while fetching the transaction" };
+  }
+};
+
 export type Trx = {
   id: string;
   amount: number;

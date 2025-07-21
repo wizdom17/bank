@@ -20,7 +20,7 @@ const services = [
   {
     title: "Banking anywhere, anytime.",
     subTitle:
-      "Doing more for you online in the Western Smart Finance Bank keep you in control no matter what.",
+      "Doing more for you online in the Serica Capital Funds keep you in control no matter what.",
     img: "/service3.png",
   },
   {

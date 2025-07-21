@@ -57,6 +57,10 @@ const DomesticTransfer = ({ user }: { user: User | undefined }) => {
       toast.error("can't transfer to your account");
       return;
     }
+    if(user?.state !== "active") {
+      toast.error("Your account is suspended, please contact support");
+      return;
+    }
     setLoading(true);
     try {
       const res = await axios.post("/api/domestic-transfer", {

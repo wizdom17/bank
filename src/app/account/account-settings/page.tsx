@@ -1,12 +1,14 @@
+import { fetchUser } from "@/actions/user";
 import ChangePasswordForm from "@/components/dashboard/change-password";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-const Page = () => {
+const Page = async () => {
+  const { user } = await fetchUser();
   return (
     <div className="flex flex-col lg:flex-row gap-y-5 gap-x-5">
-      <ChangePasswordForm />
+      <ChangePasswordForm user={user} />
       <div className="h-[400px] sm:w-[300px] w-full shadow-lg shadow-black/10 col-span-1 rounded-lg p-8 flex flex-col items-center justify-center gap-y-5 green-gradient">
         <div className="rounded-full border-[4px] border-white">
           <Image

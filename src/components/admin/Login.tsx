@@ -51,7 +51,7 @@ export function AdminLoginPage() {
         <Link className="" href={"/"}>
           <Image
             alt="app logo"
-            src="/logo.png"
+            src="/logo_s.png"
             width={150}
             height={90}
             objectFit="contain"

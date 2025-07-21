@@ -27,10 +27,10 @@ const Page = () => {
             for you to bank with us.
           </p>
           <p className="text-slate-600 font-sans">
-            With Western Smart Finance Bank Online Banking, you can bank
+            With Serica Capital Funds Online Banking, you can bank
             anywhere, anytime. So whether you have a quick banking need in the
             middle of the night, or you just don’t have the time to stop by a
-            branch, Western Smart Finance Bank gives you another convenient
+            branch, Serica Capital Funds gives you another convenient
             option.
           </p>
           <Link

@@ -41,9 +41,9 @@ const Header = ({ user }: { user: User | undefined }) => {
       <GoogleTranslate />
       <div className="flex items-center">
         <Image
-          src={"/logo.png"}
+          src={"/logo_s.png"}
           alt="logo"
-          width={150}
+          width={250}
           height={100}
           className="object-contain block lg:hidden"
         />

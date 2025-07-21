@@ -23,24 +23,34 @@ import {
 } from "@/components/ui/form";
 import { User } from "@/actions/user";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { LoaderCircle } from "lucide-react";
+import axios from "axios";
 
 // Form validation schema
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
   accountNumber: z
     .string()
-    .min(10, "Account number must be at least 10 digits"),
+    .length(10, "Account number must be 10 digits"),
   accountType: z.string().min(1, "Please select an account type"),
-  bankName: z.string().min(2, "Bank name is required"),
+  bank: z.string().min(2, "Bank name is required"),
   bankAddress: z.string().min(5, "Bank address is required"),
   bankCountry: z.string().min(1, "Please select a country"),
   ibanOrRouting: z.string().min(8, "IBAN or routing number is required"),
-  amount: z.string().min(1, "Amount is required"),
+  amount: z
+    .string()
+    .refine((val) => !isNaN(Number(val)), {
+      message: "Amount must be a number",
+    })
+    .refine((val) => Number(val) >= 100, {
+      message: "Amount must be at least 100",
+    }),
   reason: z.string().min(5, "Please provide a reason for transfer"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  pin: z
+    .string()
+    .length(4, "Password must be at least 6 characters")
+    .regex(/^\d{4}$/, "Transaction PIN must contain only digits"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -56,28 +66,47 @@ export default function InternationalTransfer({
       fullName: "",
       accountNumber: "",
       accountType: "",
-      bankName: "",
+      bank: "",
       bankAddress: "",
       bankCountry: "",
       ibanOrRouting: "",
       amount: "",
       reason: "",
-      password: "",
+      pin: "",
     },
   });
 
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(values: FormValues) {
-    if (values.password !== user?.transactionPin) {
+    if (values.pin !== user?.transactionPin) {
       toast.error("Invalid transaction pin");
       return;
     }
+    if (user?.status === "banned") {
+      toast.error("Your account is suspended, please contact support");
+      return;
+    }
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 2500));
-    router.push("/account/local-transfer/verify-imf");
-    setLoading(false);
+    try {
+      const res = await axios.post("/api/wire-transfer", {
+        ...values,
+        user,
+      });
+
+      if (res.status === 200) {
+        toast.success("Transfer submited successful");
+        form.reset();
+        window.location.href = "/account/dashboard/";
+      } else {
+        toast.error(res.data.message || "Transfer failed");
+      }
+    } catch (error) {
+      console.error("Transfer error:", error);
+      toast.error("An error occurred while processing the transfer");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -158,7 +187,7 @@ export default function InternationalTransfer({
 
           <FormField
             control={form.control}
-            name="bankName"
+            name="bank"
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-gray-500">
@@ -284,16 +313,15 @@ export default function InternationalTransfer({
 
           <FormField
             control={form.control}
-            name="password"
+            name="pin"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-gray-500">
-                  Transaction Password
-                </FormLabel>
+                <FormLabel className="text-gray-500">Transaction Pin</FormLabel>
                 <FormControl>
                   <Input
+                    maxLength={4}
                     type="password"
-                    placeholder="••••••••"
+                    placeholder="••••"
                     className="bg-[#F8FAFC] border-blue-200"
                     {...field}
                   />

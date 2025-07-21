@@ -30,7 +30,7 @@ const RecentHistory = ({
         <TableBody>
           {transactions && transactions.length >= 1 ? (
             <>
-              {transactions.map((trx) => (
+              {transactions.slice(0, 7).map((trx) => (
                 <TableRow key={trx.id}>
                   <TableCell className="font-medium">
                     {moment(trx.createdAt).format("MM/DD/YYYY")}

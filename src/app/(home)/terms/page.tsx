@@ -20,7 +20,7 @@ const Page = () => {
           <div className="row">
             <div className="">
               <h2 className="text-xl font-semibold">
-                Western Smart Finance Bank Savings Online Usage Agreement
+                Serica Capital Funds Savings Online Usage Agreement
               </h2>
             </div>
           </div>

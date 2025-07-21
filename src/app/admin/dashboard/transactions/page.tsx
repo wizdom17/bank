@@ -1,12 +1,12 @@
 import { fetchTransactions } from "@/actions/admin";
-import RecentHistory from "@/components/admin/RecentTransactions";
+import { TransactionTable } from "@/components/admin/transactions";
 import React from "react";
 
 const Page = async () => {
   const { transactions } = await fetchTransactions();
   return (
     <div>
-      <RecentHistory transactions={transactions} />
+      {transactions && <TransactionTable data={transactions} />}
     </div>
   );
 };

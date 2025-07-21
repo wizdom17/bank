@@ -39,7 +39,7 @@ const Page = () => {
               className="object-contain"
             />
             <p className="text-2xl font-semibold text-[#0b2154]">Email</p>
-            <p className="text-slate-600">support@westernsmartfinance.com</p>
+            <p className="text-slate-600">support@bancocredi.com</p>
           </div>
           <div className="h-[200px] bg-white shadow-lg shadow-slate-100 flex flex-col items-center justify-center gap-y-4">
             <Image

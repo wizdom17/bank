@@ -26,7 +26,7 @@ const RecentHistory = ({
         <TableHeader className="bg-slate-200 rounded-lg">
           <TableRow>
             <TableHead className="w-[100px]">Date / Time</TableHead>
-            <TableHead>Credit / Debit</TableHead>
+            <TableHead>Status</TableHead>
             <TableHead>Beneficiary</TableHead>
             <TableHead>Amount</TableHead>
             <TableHead className="text-right">Amount Balnance</TableHead>

@@ -47,10 +47,10 @@ const Navbar = () => {
           <div className="flex items-center">
             <Link href="/">
               <Image
-                src={"/logo.png"}
+                src={"/logo_s.png"}
                 alt="logo"
-                width={200}
-                height={150}
+                width={320}
+                height={180}
                 className="object-contain"
               />
             </Link>

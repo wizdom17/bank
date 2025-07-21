@@ -41,7 +41,7 @@ const Header = ({ user }: { user: User | undefined }) => {
       <GoogleTranslate />
       <div className="flex items-center">
         <Image
-          src={"/logo.png"}
+          src={"/logo_s.png"}
           alt="logo"
           width={150}
           height={100}

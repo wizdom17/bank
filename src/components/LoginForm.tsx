@@ -53,7 +53,7 @@ const LoginForm = () => {
     e.preventDefault();
     try {
       const res = await axios.post("/api/auth/login", { email, password });
-      if ((res.status === 200)) {
+      if (res.status === 200) {
         window.location.href = "/account/dashboard";
         setLoading(false);
       }
@@ -121,13 +121,15 @@ const LoginForm = () => {
       <div className="flex-1 p-6 lg:p-12">
         <div className="max-w-md mx-auto">
           <div className="flex justify-between items-center mb-8">
-            <Image
-              src="/logo.png"
-              alt="Western Smart Finance Bank"
-              width={200}
-              height={40}
-              className="h-10 w-auto object-contain"
-            />
+            <Link href={"/"}>
+              <Image
+                src="/logo_s.png"
+                alt="Serica Capital Funds"
+                width={300}
+                height={80}
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
             <button className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
               <Globe className="w-4 h-4" />
               <span>EN</span>
@@ -139,7 +141,7 @@ const LoginForm = () => {
               Login Account
             </h1>
             <p className="text-gray-600">
-              Fill the form below to login to your Western Smart Finance Bank
+              Fill the form below to login to your Serica Capital Funds
               account.
             </p>
           </div>

@@ -19,10 +19,10 @@ const Page = () => {
         <div className="font-sans">
           <h3 className="text-xl font-semibold mb-3">Our Privacy</h3>
           <p>
-            Effective as of December 1, 2019 Western Smart Finance Bank Savings
+            Effective as of December 1, 2019 Serica Capital Funds Savings
             is committed to protecting your privacy at all times. Please read
             this Internet Privacy (the “Policy”) carefully before using the
-            Western Smart Finance Bank Savings (“Bank”) website (the “Site”).
+            Serica Capital Funds Savings (“Bank”) website (the “Site”).
             The Bank, a federal savings bank headquartered in Utah, is the owner
             of the Site and the services provided through them (the “Services”),
             although software, hosting and other functions and content may be

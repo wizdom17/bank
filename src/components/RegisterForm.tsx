@@ -44,7 +44,8 @@ const formSchema = z
     currency: z.string().min(1, "Currency is required"),
     transactionPin: z
       .string()
-      .min(4, "Transaction PIN must be at least 4 digits"),
+      .length(4, "Transaction PIN must be exactly 4 digits")
+      .regex(/^\d{4}$/, "Transaction PIN must contain only digits"),
     password: z.string().min(8, "Password must be at least 8 characters"),
     repeatPassword: z.string().min(8, "Please confirm your password"),
     nextOfKin: z.string().min(2, "Next of kin name is required"),
@@ -102,7 +103,7 @@ export default function SignupForm() {
       console.log(error);
       if (error.response.data.errorCode === "auth/email-already-in-use") {
         toast.error("user already exists");
-      }else{
+      } else {
         toast.error(error.response.data.errorMessage);
       }
       setLoading(false);

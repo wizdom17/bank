@@ -24,7 +24,7 @@ export default function Home() {
               />
               <div className="flex flex-col justify-center">
                 <p className="font-medium text-lg">
-                  support@westernsmartfinance.com
+                  support@bancocredi.com
                 </p>
                 <p className="text-slate-500">Support 24/7</p>
               </div>
@@ -64,7 +64,7 @@ export default function Home() {
                   Come bank with us as you take total control of your funds
                 </p>
                 <Image
-                  src={"/logo.png"}
+                  src={"/logo_s.png"}
                   alt="logo"
                   width={150}
                   height={70}

@@ -21,7 +21,7 @@ const Page = () => {
       </section>
       <footer className="bg-footer-bg bg-cover bg-center bg-[#123d88] py-20">
         <div className="flex w-full items-center justify-center text-white">
-          <p>Copyright © Western Smart Finance Bank - 2025</p>
+          <p>Copyright © Serica Capital Funds - 2025</p>
         </div>
       </footer>
     </div>

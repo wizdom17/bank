@@ -99,9 +99,9 @@ const Sidebar = () => {
       </div>
       <Link href={"/account/dashboard"} className="w-full px-4">
         <Image
-          src={"/logo.png"}
+          src={"/logo_dark.png"}
           alt="logo"
-          width={150}
+          width={250}
           height={100}
           className="object-contain"
         />

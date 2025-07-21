@@ -8,8 +8,8 @@ const HomeContact = () => {
       <div className="flex flex-col items-center gap-y-4">
         <h1 className="lg:text-5xl text-2xl md:text-3xl">Create your bank account now</h1>
         <div className="flex flex-col sm:flex-row items-center font-sans text-lg gap-x-2">
-          <p>What’s next in Western Smart Finance Bank?</p>
-          <Link className="underline" href={"/register"}>
+          <p>What’s next in Serica Capital Funds?</p>
+          <Link className="underline" href={"/about"}>
             Learn More
           </Link>
         </div>
