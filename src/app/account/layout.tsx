@@ -3,6 +3,7 @@ import "../globals.css";
 import Sidebar from "@/components/dashboard/SideBar";
 import Header from "@/components/dashboard/Header";
 import { fetchUser } from "@/actions/user";
+import SmartsuppChat from "@/components/LiveChat";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -51,6 +52,7 @@ export default async function DashboardLayout({
 
         <div className="p-10 px-5 sm:px-10">{children}</div>
       </div>
+      <SmartsuppChat />
     </main>
   );
 }

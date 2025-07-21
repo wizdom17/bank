@@ -30,7 +30,6 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <main>{children}</main>
-        <SmartsuppChat />
         <Toaster position="top-right" />
       </body>
     </html>

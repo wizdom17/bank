@@ -3,10 +3,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { NextRequest, NextResponse } from "next/server";
 import { createSession } from "@/lib/session";
-import { Resend } from "resend";
-// import userRegistration from "@/components/email-templates/NewRegistration";
 
-// const resend = new Resend(process.env.NEXT_PUBLIC_RESEND_API_KEY);
 
 export async function POST(req: NextRequest) {
   const { user } = await req.json();
@@ -35,7 +32,7 @@ export async function POST(req: NextRequest) {
     );
     const userCred = userCredential.user;
     function generateAccountNumber() {
-      let timestamp = Date.now().toString().slice(-9); // Get last 9 digits of the timestamp
+      const timestamp = Date.now().toString().slice(-9); // Get last 9 digits of the timestamp
       return "2" + timestamp; // Prefix with "2" to make it 10 digits
     }
     // Store user details in Firestore
@@ -72,12 +69,6 @@ export async function POST(req: NextRequest) {
 
     await createSession({ uid: userCred.uid });
 
-    // await resend.emails.send({
-    //   from: "CoinVest <info@wallstreetmatrix.com>",
-    //   to: ["wisdomukpong.jnr@gmail.com"],
-    //   subject: "New Registration",
-    //   react: userRegistration({ userEmail: user.email }),
-    // });
 
     return NextResponse.json(
       { success: true, userId: userCred.uid },
