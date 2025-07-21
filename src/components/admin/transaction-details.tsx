@@ -36,7 +36,7 @@ export default function TransactionPreview({ transaction }: Props) {
   const [loadingAction, setLoadingAction] = useState<"accept" | "decline" | null>(null);
 
   const statusColor =
-    status === "success"
+    status === "successfull"
       ? "text-green-600"
       : status === "pending"
         ? "text-yellow-600"
@@ -45,7 +45,7 @@ export default function TransactionPreview({ transaction }: Props) {
           : "text-red-600";
 
   const isActionDisabled =
-    status === "success" || status === "declined" || loadingAction !== null;
+    status === "successfull" || status === "declined" || loadingAction !== null;
 
   const handleAction = async (action: "accept" | "decline") => {
     try {
