@@ -85,7 +85,7 @@ export const fetchTransactionById = async (id: string) => {
 export type Trx = {
   id: string;
   amount: number;
-  status: "pending" | "processing" | "success" | "declined";
+  status: "pending" | "processing" | "successfull" | "declined";
   type: string;
   userId: string;
   userEmail: string;

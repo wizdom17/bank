@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
       const newBalance = userSnap.data().balance + transaction.amount;
       await updateDoc(userRef, { balance: newBalance });
       await updateDoc(trxRef, {
-        status: "success",
+        status: "successfull",
         updatedAt: now,
       });
     } else if (action === "decline") {
