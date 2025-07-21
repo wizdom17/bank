@@ -39,7 +39,7 @@ export const TransactionTable: React.FC<Props> = ({ data }) => {
       cell: ({ getValue }) => {
         const status = getValue<Trx["status"]>();
         const color =
-          status === "success"
+          status === "successfull"
             ? "text-green-600"
             : status === "pending"
               ? "text-yellow-600"

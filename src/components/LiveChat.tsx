@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-const SMARTSUPP_KEY = "eb0f2bdf4827656655ad5df9e57bb96ce0b9280e";
+const SMARTSUPP_KEY = "20a08d2464dea4d39564d4f8435a817491424bb5";
 
 export const SmartsuppChat = () => {
   useEffect(() => {
