@@ -40,7 +40,7 @@ const page = async () => {
           <div className="flex flex-col gap-y-2 items-end">
             <p className="text-sm">Account Balance</p>
             <p className="text-2xl font-medium font-sans">
-              $ {user?.balance.toFixed(2)}
+              $ {user?.balance}
             </p>
           </div>
         </div>

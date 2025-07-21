@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
       id: trxId,
       amount,
       status: "pending",
-      type: "wire_transfer",
+      type: "local_transfer",
       beneficiary: accountNumber,
       userId: user.id,
       userEmail: user.email,
@@ -36,7 +36,6 @@ export async function POST(req: NextRequest) {
 
     // Update user balance
     await updateDoc(userDoc, {
-      balance: user.balance - amount,
       total_withdrawal: (user.total_withdrawal || 0) + amount,
     });
 
