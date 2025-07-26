@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
       await setDoc(trxDoc, {
         id: trxId,
         amount: amount,
-        status: "success",
+        status: "successfull",
         type: "deposit",
         userId: user.id,
         userEmail: user.email,
