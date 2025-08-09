@@ -42,9 +42,9 @@ const RecentHistory = ({
                   </TableCell>
                   <TableCell>{trx.status}</TableCell>
                   <TableCell>{trx.beneficiary}</TableCell>
-                  <TableCell>${trx.amount}</TableCell>
+                  <TableCell>${trx.amount.toLocaleString()}</TableCell>
                   <TableCell className="text-right">
-                    ${user?.balance}
+                    ${user?.balance.toLocaleString()}
                   </TableCell>
                 </TableRow>
               ))}
