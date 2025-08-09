@@ -26,7 +26,8 @@ const TransactionHistory = ({
         <TableHeader className="bg-slate-200 rounded-lg">
           <TableRow>
             <TableHead className="w-[100px]">Date / Time</TableHead>
-            <TableHead>Credit / Debit</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Type</TableHead>
             <TableHead>Description</TableHead>
             <TableHead>Amount</TableHead>
             <TableHead className="text-right">Amount Balnance</TableHead>
@@ -41,9 +42,10 @@ const TransactionHistory = ({
                     {moment(trx.createdAt).format("MM/DD/YYYY")}
                   </TableCell>
                   <TableCell>{trx.status}</TableCell>
+                  <TableCell>{trx.type}</TableCell>
                   <TableCell>{trx.beneficiary}</TableCell>
-                  <TableCell>${trx.amount}</TableCell>
-                  <TableCell className="text-right">${user?.balance}</TableCell>
+                  <TableCell>${trx.amount.toLocaleString()}</TableCell>
+                  <TableCell className="text-right">${user?.balance.toLocaleString()}</TableCell>
                 </TableRow>
               ))}
             </>
