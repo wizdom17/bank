@@ -56,7 +56,7 @@ const page = async () => {
         <div className="h-[400px] shadow-lg shadow-black/10 col-span-1 rounded-lg p-8 flex flex-col items-center justify-center gap-y-5 green-gradient">
           <div className="rounded-full border-[4px] border-white">
             <Image
-              src={"/user.png"}
+              src={user?.passportUrl || "/user.png"}
               alt="user"
               width={130}
               height={130}

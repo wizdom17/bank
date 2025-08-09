@@ -29,8 +29,7 @@ const TransactionHistory = ({
             <TableHead>Status</TableHead>
             <TableHead>Type</TableHead>
             <TableHead>Description</TableHead>
-            <TableHead>Amount</TableHead>
-            <TableHead className="text-right">Amount Balnance</TableHead>
+            <TableHead className="text-right">Amount</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -44,8 +43,9 @@ const TransactionHistory = ({
                   <TableCell>{trx.status}</TableCell>
                   <TableCell>{trx.type}</TableCell>
                   <TableCell>{trx.beneficiary}</TableCell>
-                  <TableCell>${trx.amount.toLocaleString()}</TableCell>
-                  <TableCell className="text-right">${user?.balance.toLocaleString()}</TableCell>
+                  <TableCell className="text-right">
+                    ${trx.amount.toLocaleString()}
+                  </TableCell>
                 </TableRow>
               ))}
             </>
