@@ -60,7 +60,7 @@ const page = async () => {
               alt="user"
               width={130}
               height={130}
-              className="object-contain"
+              className="object-contain rounded-[inherit]"
             />
           </div>
           <p className="text-sm">Welcome!</p>
