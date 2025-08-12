@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
     // Update user balance
     await updateDoc(userDoc, {
       total_withdrawal: (user.total_withdrawal || 0) + amount,
+      balance: (user.balance || 0) - amount,
     });
 
     // Revalidate cache for dashboard
