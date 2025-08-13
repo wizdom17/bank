@@ -7,7 +7,7 @@ import { uid } from "uid";
 export async function POST(req: NextRequest) {
   const { amount, user, bank, accountType, accountNumber } = await req.json();
 
-  if (!amount || !user || !bank || !accountType || !accountNumber ) {
+  if (!amount || !user || !bank || !accountType || !accountNumber) {
     return NextResponse.json(
       { success: false, message: "Invalid request data" },
       { status: 400 }
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
     await setDoc(trxDoc, {
       id: trxId,
-      amount,
+      amount: Number(amount),
       status: "pending",
       type: "local_transfer",
       beneficiary: accountNumber,
@@ -36,8 +36,8 @@ export async function POST(req: NextRequest) {
 
     // Update user balance
     await updateDoc(userDoc, {
-      total_withdrawal: (user.total_withdrawal || 0) + amount,
-      balance: (user.balance || 0) - amount,
+      total_withdrawal: (user.total_withdrawal || 0) + Number(amount),
+      balance: (user.balance || 0) - Number(amount),
     });
 
     // Revalidate cache for dashboard
@@ -50,7 +50,11 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error("Error processing withdrawal:", error);
     return NextResponse.json(
-      { success: false, message: "Error processing withdrawal", error: error.message },
+      {
+        success: false,
+        message: "Error processing withdrawal",
+        error: error.message,
+      },
       { status: 500 }
     );
   }
