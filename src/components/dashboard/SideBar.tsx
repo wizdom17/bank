@@ -43,7 +43,7 @@ const sidebarItems: SidebarItem[] = [
     icon: <FaMoneyBillTransfer size={20} />,
   },
   {
-    title: "Trasnsaction history",
+    title: "Transaction history",
     href: "/account/transaction-history",
     icon: <RiFileHistoryLine size={20} />,
   },
