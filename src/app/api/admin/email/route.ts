@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
         from: "SericaCapital <info@teslaglobalorbits.com>",
         to: [user.email],
         subject: subject,
-        react: Info({ name: user.firstname, message: message }),
+        react: Info({ name: user.firstName, message: message }),
       });
 
       if (error) {

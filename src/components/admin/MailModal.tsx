@@ -22,7 +22,7 @@ const MailModal = ({
   user: User;
 }) => {
   const [loading, setLoading] = useState(false);
-  const [messaage, setMessage] = useState("");
+  const [message, setMessage] = useState("");
   const [subject, setSubject] = useState("");
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ const MailModal = ({
       const res = await axios.post("/api/admin/email", {
         user,
         subject,
-        messaage,
+        message,
       });
       if (res.status === 200) {
         setLoading(false);
