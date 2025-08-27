@@ -25,7 +25,7 @@ export const Info = ({ name, message }: InfoEmailProps) => {
         <Container style={container}>
           <Section style={logoContainer}>
             <Img
-              src="https://sericacapitalfunds.vercel.app/_next/image?url=%2Fapp-logo.png&w=384&q=75"
+              src="https://sericacapitalfunds.vercel.app/_next/image?url=%2Flogo_s.png&w=640&q=75"
               width="200"
               height="36"
               alt="SericaCapital"
