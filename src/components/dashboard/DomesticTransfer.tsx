@@ -42,7 +42,7 @@ const DomesticTransfer = ({ user }: { user: User | undefined }) => {
   });
 
   const [loading, setLoading] = useState(false);
-  const router = useRouter()
+  const router = useRouter();
 
   async function onSubmit(values: FormValues) {
     if (values.pin !== user?.transactionPin) {
@@ -57,7 +57,7 @@ const DomesticTransfer = ({ user }: { user: User | undefined }) => {
       toast.error("can't transfer to your account");
       return;
     }
-    if(user?.state !== "active") {
+    if (user?.state !== "active") {
       toast.error("Your account is suspended, please contact support");
       return;
     }
@@ -71,9 +71,9 @@ const DomesticTransfer = ({ user }: { user: User | undefined }) => {
       if (res.status === 200) {
         setLoading(false);
         toast.success("Transfer was successfull");
-        router.push("/account/dashboard")
+        router.push("/account/dashboard");
       }
-    } catch (error:any) {
+    } catch (error: any) {
       console.log(error);
       toast.error(error.response.data.message);
       setLoading(false);
@@ -168,7 +168,9 @@ const DomesticTransfer = ({ user }: { user: User | undefined }) => {
           />
         </div>
         <p className="text-sm">Welcome!</p>
-        <p className="font-sans uppercase">Wisdom Ukpong</p>
+        <p className="font-sans uppercase">
+          {user?.firstName} {user?.lastName}
+        </p>
         <Link
           href={"/account/profile"}
           className="uppercase p-4 py-2 text-sm bg-[#424346] rounded-lg"
