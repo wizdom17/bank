@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   } else {
     try {
       const { data, error } = await resend.emails.send({
-        from: "SericaCapital <info@teslaglobalorbits.com>",
+        from: "SericaCapital <info@aethercorex.com>",
         to: [user.email],
         subject: subject,
         react: Info({ name: user.firstName, message: message }),
