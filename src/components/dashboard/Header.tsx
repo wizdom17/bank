@@ -16,6 +16,7 @@ import Link from "next/link";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { User } from "@/actions/user";
+import LanguageMenu from "../LanguageButton";
 
 const Header = ({ user }: { user: User | undefined }) => {
   const [open, setOpen] = useState(false);
@@ -40,13 +41,7 @@ const Header = ({ user }: { user: User | undefined }) => {
     <div className="h-24 w-full mt-4 p-5 md:px-10 px-3 bg-white shadow-lg shadow-black/5 flex items-center justify-between">
       <GoogleTranslate />
       <div className="flex items-center">
-        <Image
-          src={"/logo_s.png"}
-          alt="logo"
-          width={250}
-          height={100}
-          className="object-contain block lg:hidden"
-        />
+        <LanguageMenu />
         <MenuIcon className="block lg:hidden ml-5" size={35} onClick={toggleSidebar} />
       </div>
 
