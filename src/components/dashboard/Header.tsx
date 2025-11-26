@@ -40,7 +40,7 @@ const Header = ({ user }: { user: User | undefined }) => {
   return (
     <div className="h-24 w-full mt-4 p-5 md:px-10 px-3 bg-white shadow-lg shadow-black/5 flex items-center justify-between">
       <GoogleTranslate />
-      <div className="flex ml-3 items-center">
+      <div className="flex ml-5 items-center">
         <LanguageMenu />
         <MenuIcon className="block lg:hidden ml-5" size={35} onClick={toggleSidebar} />
       </div>
