@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SmartsuppChat from "@/components/LiveChat";
 import { Toaster } from "react-hot-toast";
+import Translation from "@/components/Translator";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({
       >
         <main>{children}</main>
         <Toaster position="top-right" />
+        <Translation />
       </body>
     </html>
   );

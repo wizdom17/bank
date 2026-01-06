@@ -6,6 +6,7 @@ import { ChevronDown, LogIn } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Hamburger from "hamburger-react";
+import LanguageMenu from "./LanguageButton";
 
 const links = [
   { href: "/", label: "Home" },
@@ -72,17 +73,7 @@ const Navbar = () => {
           </div>
           <div className="hidden md:block">
             <div className="flex gap-x-3">
-              <div className="flex cursor-pointer items-center justify-center gap-x-2">
-                <Image
-                  src={"/uk-flag.png"}
-                  alt="english flag"
-                  height={25}
-                  width={25}
-                  className="object-contain"
-                />
-                <p>English</p>
-                <ChevronDown size={15} />
-              </div>
+              <LanguageMenu />
               <Link
                 href="/auth/login"
                 className="ml-4 px-3 py-2 flex w-[100px] h-full items-center justify-center gap-x-2 rounded-md font-medium text-white bg-[#2068ed]"
@@ -120,6 +111,7 @@ const Navbar = () => {
               {label}
             </Link>
           ))}
+          <LanguageMenu />
           <Link
             onClick={() => setIsOpen(false)}
             href={"/auth/register"}
