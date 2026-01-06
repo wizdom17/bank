@@ -24,7 +24,7 @@ import { useRouter } from "next/navigation";
 const formSchema = z.object({
   accountNumber: z
     .string()
-    .min(10, "Account number must be at least 10 digits"),
+    .min(9, "Account number must be at least 10 digits"),
   amount: z.string().min(1, "Amount is required"),
   pin: z.string().min(4, "Pin must be at least 4 characters"),
 });
