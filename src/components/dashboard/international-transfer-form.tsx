@@ -32,7 +32,7 @@ const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
   accountNumber: z
     .string()
-    .length(9, "Account number must be 10 digits"),
+    .min(8, "Account number must be atleast 8 digits"),
   accountType: z.string().min(1, "Please select an account type"),
   bank: z.string().min(2, "Bank name is required"),
   bankAddress: z.string().min(5, "Bank address is required"),

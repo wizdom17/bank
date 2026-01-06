@@ -33,7 +33,7 @@ const formSchema = z.object({
   accountType: z.string().min(1, "Please select an account type"),
   accountNumber: z
     .string()
-    .min(9, "Account number must be at least 10 digits"),
+    .min(8, "Account number must be atleast 8 digits"),
   amount: z
     .string()
     .refine((val) => !isNaN(Number(val)), {
