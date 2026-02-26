@@ -15,6 +15,7 @@ const languages = [
   { code: "ru", label: "Russian", flag: "🇷🇺" },
   { code: "ja", label: "Japanese", flag: "🇯🇵" },
   { code: "it", label: "Italian", flag: "🇮🇹" },
+  { code: "nl", label: "Dutch", flag: "🇳🇱" },
 ];
 
 export default function LanguageMenu() {
