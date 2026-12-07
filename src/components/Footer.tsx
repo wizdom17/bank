@@ -45,7 +45,7 @@ const Footer = () => {
       </div>
       <div className="absolute bottom-3 sm:w-full text-center sm:text-left w-[380px]">
         <p className="font-sans">
-          Copyright © {new Date().getFullYear()} Serica Capital Funds. All rights reserved.
+          Copyright © 2026 Serica Capital Funds. All rights reserved.
         </p>
       </div>
     </footer>
