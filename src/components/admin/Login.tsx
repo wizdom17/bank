@@ -1,6 +1,5 @@
 "use client";
 import axios from "axios";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   Card,
@@ -21,7 +20,6 @@ export function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
@@ -32,7 +30,7 @@ export function AdminLoginPage() {
       });
       if (res.status === 200) {
         setLoading(false);
-        router.push("/admin/dashboard");
+        window.location.href = "/admin/dashboard";
       }
     } catch (error: any) {
       if (error.response.data.errorCode === "auth/invalid-credential") {

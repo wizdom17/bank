@@ -16,6 +16,7 @@ import TopUp from "./TopUp";
 import WithdrawModal from "./withdrawModal";
 import BanModal from "./Ban";
 import MailModal from "./MailModal";
+import AddTax from "./AddTax";
 
 const UserProfile = ({ user }: { user: User }) => {
   const dashboardItems = [
@@ -48,6 +49,7 @@ const UserProfile = ({ user }: { user: User }) => {
   const [openWithdraw, setOpenWithdraw] = useState(false);
   const [openBan, setOpenBan] = useState(false);
   const [openMail, setOpenMail] = useState(false);
+  const [openAddTax, setOpenAddTax] = useState(false);
   return (
     <div className="flex flex-col-reverse lg:flex-row h-fit gap-x-8">
       <div className="h-fit w-full bg-white shadow-lg shadow-black/10 pb-5 mt-5 lg:mt-0 rounded-md p-3 lg:w-[70%]">
@@ -149,6 +151,13 @@ const UserProfile = ({ user }: { user: User }) => {
             <p>{user.status === "active" ? "Ban" : "Unban"}</p>
           </Button>
           <Button
+            onClick={() => setOpenAddTax(true)}
+            className="col-span-1 flex items-center justify-center gap-x-2 bg-[#35449C] hover:bg-[#35449C]"
+          >
+            <LuSquareCheckBig size={20} />
+            <p>{user.tax === true ? "Remove tax" : "Add tax"}</p>
+          </Button>
+          <Button
             onClick={() => setOpenMail(true)}
             className="col-span-1 flex items-center justify-center gap-x-2 bg-[#1d3557] hover:bg-[#1d3557]"
           >
@@ -164,6 +173,7 @@ const UserProfile = ({ user }: { user: User }) => {
         />
         <BanModal open={openBan} user={user} setOpen={setOpenBan} />
         <MailModal open={openMail} user={user} setOpen={setOpenMail} />
+        <AddTax open={openAddTax} user={user} setOpen={setOpenAddTax} />
       </div>
     </div>
   );

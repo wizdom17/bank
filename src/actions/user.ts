@@ -123,5 +123,6 @@ export type User = {
   id: string;
   role: "user";
   status: "active" | "banned";
+  tax?: boolean;
   passportUrl: "";
 };
