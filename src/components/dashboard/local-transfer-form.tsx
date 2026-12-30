@@ -86,7 +86,12 @@ export default function LocalTransfer({ user }: { user: User | undefined }) {
       }
     } catch (error) {
       console.error("Transfer error:", error);
-      toast.error("An error occurred while processing the transfer");
+      const message =
+        axios.isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+          ? error.response.data.message
+          : "An error occurred while processing the transfer";
+      toast.error(message);
     } finally {
       setLoading(false);
     }

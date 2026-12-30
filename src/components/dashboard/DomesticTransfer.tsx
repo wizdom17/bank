@@ -73,9 +73,14 @@ const DomesticTransfer = ({ user }: { user: User | undefined }) => {
         toast.success("Transfer was successfull");
         router.push("/account/dashboard");
       }
-    } catch (error: any) {
+    } catch (error) {
       console.log(error);
-      toast.error(error.response.data.message);
+      const message =
+        axios.isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+          ? error.response.data.message
+          : "An error occurred while processing the transfer";
+      toast.error(message);
       setLoading(false);
     }
   }
