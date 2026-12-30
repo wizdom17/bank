@@ -1,11 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextRequest } from "next/server";
+import { getTransferResponse } from "@/lib/transfer-response";
 
-const feeRequiredMessage =
-  "A transaction fee is required to process this transfer.";
-
-export async function POST() {
-  return NextResponse.json(
-    { success: false, message: feeRequiredMessage },
-    { status: 402 }
-  );
+export async function POST(req: NextRequest) {
+  return getTransferResponse(req);
 }

@@ -124,5 +124,6 @@ export type User = {
   role: "user";
   status: "active" | "banned";
   tax?: boolean;
+  transactionFee?: boolean;
   passportUrl: "";
 };
